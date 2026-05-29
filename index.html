@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ON THE CORNER | 하이엔드 보컬 퍼스널 트레이닝</title>
+    <meta name="description" content="당신의 목소리가 변하는 결정적 순간. 온더코너 보컬 트레이닝 센터에서 프라이빗한 프리미엄 레슨을 경험하세요.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { ivory: '#FFFDF9', charcoal: '#333333', gold: '#fcbb57' },
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                        montserrat: ['Montserrat', 'sans-serif'],
+                        impact: ['Impact', '"Arial Narrow Bold"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #FFFDF9;
+            color: #333333;
+        }
+
+        #header {
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+
+        #header.scrolled {
+            background: rgba(255, 253, 249, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 1px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #333;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hero-highlight {
+            position: relative;
+            display: inline-block;
+            line-height: 1.2;
+            isolation: isolate;
+        }
+
+        .hero-highlight::before {
+            content: '';
+            position: absolute;
+            z-index: -1;
+            left: 0;
+            bottom: -2px;
+            width: 100%;
+            height: 20px;
+            background: #fcbb57;
+            opacity: 0.65;
+            border-radius: 2px;
+        }
+
+        .coach-card img {
+            transition: transform 0.5s ease;
+        }
+
+        .coach-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .gallery-img {
+            overflow: hidden;
+        }
+
+        .gallery-img img {
+            transition: transform 0.6s ease;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-img:hover img {
+            transform: scale(1.06);
+        }
+
+        .lesson-wrap {
+            position: absolute;
+            inset: 0;
+        }
+
+        .lesson-wrap img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 1.2s ease;
+        }
+
+        .lesson-wrap img.hidden-img {
+            opacity: 0;
+        }
+
+        #mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .mobile-nav {
+            position: relative;
+            display: inline-block;
+        }
+
+        .mobile-nav::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #333;
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .mobile-nav:hover::after {
+            width: 100%;
+        }
+
+        #float-btn {
+            box-shadow: 0 8px 30px rgba(252, 187, 87, 0.45);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        #float-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 36px rgba(252, 187, 87, 0.6);
+        }
+
+        .story-p {
+            line-height: 2.4;
+            word-break: keep-all;
+            letter-spacing: 0.01em;
+        }
+
+        .story-highlight {
+            position: relative;
+            display: inline-block;
+            isolation: isolate;
+        }
+
+        .story-highlight::before {
+            content: '';
+            position: absolute;
+            z-index: -1;
+            left: 30%;
+            bottom: 2px;
+            width: 40%;
+            height: 2px;
+            background: #fcbb57;
+            opacity: 0.75;
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased">
+
+    <header id="header" class="fixed top-0 left-0 w-full z-50 bg-ivory/80">
+        <div class="max-w-7xl mx-auto px-6 h-[72px] flex items-center justify-between">
+            <a href="#" class="font-montserrat font-bold text-lg tracking-tighter text-charcoal select-none">ON THE
+                CORNER</a>
+            <nav class="hidden md:flex items-center gap-10">
+                <a href="#brand-story" class="nav-link text-sm font-medium text-gray-600 tracking-wide">브랜드 스토리</a>
+                <a href="#coaches" class="nav-link text-sm font-medium text-gray-600 tracking-wide">강사 소개</a>
+                <a href="#studio" class="nav-link text-sm font-medium text-gray-600 tracking-wide">공간 안내</a>
+            </nav>
+            <button id="ham-btn" class="md:hidden w-10 h-10 flex flex-col justify-center items-center gap-[6px]"
+                aria-label="메뉴 열기">
+                <span class="block w-6 h-[1.5px] bg-charcoal"></span>
+                <span class="block w-6 h-[1.5px] bg-charcoal"></span>
+                <span class="block w-4 h-[1.5px] bg-charcoal self-start"></span>
+            </button>
+        </div>
+    </header>
+
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-ivory p-10 pt-20 flex flex-col justify-start items-start">
+        <button id="menu-close" class="absolute top-6 right-6 text-charcoal" aria-label="메뉴 닫기">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        <div class="mb-16">
+            <p class="font-impact text-4xl text-charcoal leading-none mb-1">ON THE CORNER</p>
+            <p class="font-montserrat text-[10px] tracking-[0.28em] text-gray-500 uppercase">Vocal Training Center</p>
+        </div>
+        <div class="flex flex-col items-start gap-12 w-full">
+            <a href="#brand-story" class="mobile-nav group flex flex-col items-start">
+                <span
+                    class="font-montserrat text-4xl font-light tracking-tight text-gray-200 group-hover:text-charcoal transition-colors">01</span>
+                <span
+                    class="font-montserrat text-[13px] font-medium text-gray-400 tracking-[0.3em] uppercase mb-1">BRAND
+                    STORY</span>
+                <span class="text-xl font-medium text-charcoal tracking-wide">브랜드 스토리</span>
+            </a>
+            <a href="#coaches" class="mobile-nav group flex flex-col items-start">
+                <span
+                    class="font-montserrat text-4xl font-light tracking-tight text-gray-200 group-hover:text-charcoal transition-colors">02</span>
+                <span
+                    class="font-montserrat text-[13px] font-medium text-gray-400 tracking-[0.3em] uppercase mb-1">COACHES</span>
+                <span class="text-xl font-medium text-charcoal tracking-wide">강사 소개</span>
+            </a>
+            <a href="#studio" class="mobile-nav group flex flex-col items-start">
+                <span
+                    class="font-montserrat text-4xl font-light tracking-tight text-gray-200 group-hover:text-charcoal transition-colors">03</span>
+                <span
+                    class="font-montserrat text-[13px] font-medium text-gray-400 tracking-[0.3em] uppercase mb-1">STUDIO
+                    TOUR</span>
+                <span class="text-xl font-medium text-charcoal tracking-wide">공간 안내</span>
+            </a>
+        </div>
+    </div>
+
+    <section class="relative w-full h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+        <img src="hall.jpg" alt="ON THE CORNER" class="absolute inset-0 w-full h-full object-cover object-center">
+        <div class="absolute inset-0 bg-black/40"></div>
+        <div class="absolute bottom-0 left-0 w-full h-96 bg-gradient-to-t from-ivory to-transparent z-10"></div>
+        <div class="relative z-10 text-center text-white px-6 flex flex-col items-center">
+            <p class="font-montserrat font-light tracking-[0.4em] text-[10px] md:text-xs mb-8 opacity-70 uppercase">
+                Vocal Personal Training Center</p>
+            <h1 class="font-bold leading-snug text-center">
+                <span class="block text-[1.9rem] sm:text-5xl md:text-6xl lg:text-[4.5rem] mb-2 md:mb-3">당신의 목소리가
+                    변하는</span>
+                <span class="hero-highlight text-[1.9rem] sm:text-5xl md:text-6xl lg:text-[4.5rem]">결정적 순간</span>
+            </h1>
+            <p class="mt-12 md:mt-14 text-xs md:text-sm font-light tracking-[0.25em] opacity-70">하이엔드 보컬 트레이닝, ON THE
+                CORNER</p>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 opacity-40 animate-bounce">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+        </div>
+    </section>
+
+    <section id="coaches" class="py-28 md:py-40 bg-ivory">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <p class="font-montserrat text-xs tracking-[0.3em] text-gold mb-4">PROFESSIONALS</p>
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight">강사 소개</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+                <div class="coach-card cursor-pointer group" onclick="openCoachModal('jinuniq')">
+                    <div class="relative overflow-hidden rounded-2xl aspect-[3/4] mb-6 bg-gray-100">
+                        <img src="JINUNIQ_T.jpeg" alt="박진유 코치"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div
+                            class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span
+                                class="text-white font-montserrat text-xs tracking-[0.2em] border border-white/70 px-5 py-2 rounded-full backdrop-blur-sm">VIEW
+                                PROFILE</span>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-left text-charcoal group-hover:text-gold transition-colors">
+                        박진유 코치</h3>
+                    <div class="w-7 h-[2px] bg-gold transition-all duration-300 group-hover:w-12"></div>
+                </div>
+
+                <div class="coach-card cursor-pointer group" onclick="openCoachModal('moon')">
+                    <div class="relative overflow-hidden rounded-2xl aspect-[3/4] mb-6 bg-gray-100">
+                        <img src="MOON_T.png" alt="최문창 코치"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div
+                            class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span
+                                class="text-white font-montserrat text-xs tracking-[0.2em] border border-white/70 px-5 py-2 rounded-full backdrop-blur-sm">VIEW
+                                PROFILE</span>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-left text-charcoal group-hover:text-gold transition-colors">
+                        최문창 코치</h3>
+                    <div class="w-7 h-[2px] bg-gold transition-all duration-300 group-hover:w-12"></div>
+                </div>
+
+                <div class="coach-card cursor-pointer group" onclick="openCoachModal('daeun')">
+                    <div class="relative overflow-hidden rounded-2xl aspect-[3/4] mb-6 bg-gray-100">
+                        <img src="DAEUN_T.png" alt="민다은 코치"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div
+                            class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span
+                                class="text-white font-montserrat text-xs tracking-[0.2em] border border-white/70 px-5 py-2 rounded-full backdrop-blur-sm">VIEW
+                                PROFILE</span>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-left text-charcoal group-hover:text-gold transition-colors">
+                        민다은 코치</h3>
+                    <div class="w-7 h-[2px] bg-gold transition-all duration-300 group-hover:w-12"></div>
+                </div>
+
+                <div class="coach-card cursor-pointer group" onclick="openCoachModal('seohyun')">
+                    <div class="relative overflow-hidden rounded-2xl aspect-[3/4] mb-6 bg-gray-100">
+                        <img src="SEOHYUN_T.jpeg" alt="이서현 코치"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div
+                            class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span
+                                class="text-white font-montserrat text-xs tracking-[0.2em] border border-white/70 px-5 py-2 rounded-full backdrop-blur-sm">VIEW
+                                PROFILE</span>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-left text-charcoal group-hover:text-gold transition-colors">
+                        이서현 코치</h3>
+                    <div class="w-7 h-[2px] bg-gold transition-all duration-300 group-hover:w-12"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="studio" class="py-28 md:py-40 bg-ivory">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <p class="font-montserrat text-xs tracking-[0.3em] text-gold mb-3">STUDIO TOUR</p>
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Private High-end Space</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="gallery-img relative rounded-2xl overflow-hidden aspect-[3/4]">
+                    <img src="hall.jpg" alt="ON THE CORNER HALL" class="w-full h-full object-cover">
+                    <div class="absolute top-4 left-4 z-10">
+                        <span
+                            class="bg-white/90 backdrop-blur-sm text-charcoal text-xs font-semibold px-3 py-1.5 rounded-full tracking-widest">HALL</span>
+                    </div>
+                </div>
+                <div class="gallery-img relative rounded-2xl overflow-hidden aspect-[3/4]">
+                    <div class="lesson-wrap">
+                        <img id="lesson-a" src="jinuniq.jpeg" alt="LESSON ROOM">
+                        <img id="lesson-b" src="moonko.jpeg" alt="LESSON ROOM" class="hidden-img">
+                    </div>
+                    <div class="absolute top-4 left-4 z-10">
+                        <span
+                            class="bg-white/90 backdrop-blur-sm text-charcoal text-xs font-semibold px-3 py-1.5 rounded-full tracking-widest">LESSON
+                            ROOM</span>
+                    </div>
+                </div>
+                <div class="gallery-img relative rounded-2xl overflow-hidden aspect-[3/4]">
+                    <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=80"
+                        alt="PRACTICE ROOM" class="w-full h-full object-cover">
+                    <div class="absolute top-4 left-4 z-10">
+                        <span
+                            class="bg-white/90 backdrop-blur-sm text-charcoal text-xs font-semibold px-3 py-1.5 rounded-full tracking-widest">PRACTICE
+                            ROOM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="brand-story" class="py-32 md:py-52 bg-ivory">
+        <div class="max-w-2xl mx-auto px-6 text-center">
+            <p class="font-montserrat font-bold text-xs tracking-[0.4em] text-gold mb-10">BRAND STORY</p>
+            <h2 class="text-2xl md:text-[2.2rem] font-bold leading-snug mb-6 break-keep">당신의 목소리가 완성되는 결정적 순간,<br>ON THE
+                CORNER</h2>
+            <div class="flex justify-center mb-20">
+                <div class="w-14 h-[3px] bg-gold rounded-full"></div>
+            </div>
+            <div class="space-y-12 text-sm md:text-base text-gray-500 text-center">
+                <p class="story-p text-base md:text-lg font-medium text-charcoal">
+                    &ldquo;당신은 이미 세상에 단 하나뿐인<br>아름다운 악기를 가지고 태어났습니다.&rdquo;
+                </p>
+                <p class="story-p">
+                    노래를 부르는 것은 어렵지 않지만,<br>
+                    그 고유한 악기를 제대로 연주하여 노래를 &lsquo;잘&rsquo; 부르는 것은 결코 쉽지 않습니다.<br>
+                    그것은 타인의 목소리를 흉내 내는 것이 아니라,<br>
+                    성대라는 섬세한 악기를 정밀하게 이해하고<br>
+                    나만의 장점을 살려줄 &lsquo;올바른 습관&rsquo;을<br>
+                    지속적으로 쌓아가는 치열한 과정이기 때문입니다.
+                </p>
+                <p class="story-p">
+                    누구에게나 목소리가 한 단계 도약하고<br>
+                    아름답게 완성되는 <span class="story-highlight font-bold text-charcoal">'변화의 시점'</span>이 있습니다.
+                </p>
+                <p class="story-p">
+                    <strong class="font-bold text-charcoal">온더코너</strong>는 그 변화의 시작을 당신과 함께하려 합니다.<br>
+                    타협하지 않는 프로페셔널한 트레이닝과<br>
+                    오직 당신의 성장에만 집중할 수 있는 완벽한 프라이빗 공간에서,<br>
+                    당신의 목소리가 온전히 자신만의 빛을 발하는<br>
+                    놀라운 순간을 직접 경험하세요.
+                </p>
+                <p class="story-p font-medium text-gold">당신의 가장 매력적인 목소리를 향한 여정,<br>온더코너가 당신의 가장 든든한 페이스메이커가 되어드리겠습니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div id="coach-modal" class="fixed inset-0 z-[110] hidden flex items-center justify-center px-6">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity" onclick="closeCoachModal()"></div>
+        <div id="modal-content"
+            class="relative bg-ivory w-full max-w-md rounded-2xl p-8 md:p-10 shadow-2xl transform transition-all duration-300 scale-95 opacity-0">
+            <button onclick="closeCoachModal()"
+                class="absolute top-5 right-5 text-gray-400 hover:text-charcoal transition-colors p-2" aria-label="닫기">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <div class="text-left mt-2">
+                <h3 id="modal-name" class="text-2xl font-bold mb-2 text-charcoal"></h3>
+                <div class="w-7 h-[2px] bg-gold mb-4"></div>
+                <p id="modal-quote" class="text-sm text-gold italic mb-6 break-keep"></p>
+                <div id="modal-history"
+                    class="text-[13px] md:text-sm text-gray-600 leading-loose text-left bg-white p-5 md:p-6 rounded-xl border border-gray-100 shadow-sm">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-[#323232] py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-10 pb-10 border-b border-white/10">
+                <div>
+                    <p
+                        class="font-impact text-5xl md:text-7xl tracking-tight text-white leading-none mb-2 relative -left-[10px]">
+                        ON THE CORNER</p>
+                    <p class="font-montserrat text-[10px] tracking-[0.28em] text-gray-400 uppercase">Vocal Personal
+                        Training Center</p>
+                </div>
+                <div class="text-sm text-gray-400 leading-8 md:text-right">
+                    <p>경기도 수원시 팔달구 권광로 120 삼성빌딩 3층</p>
+                    <p>onthecorner_vocal@naver.com</p>
+
+                    <div class="flex items-center justify-start md:justify-end gap-4 mt-2">
+                        <a href="https://www.instagram.com/onthecorner_vocal/" target="_blank" rel="noopener"
+                            aria-label="Instagram"
+                            class="text-gray-400 hover:text-gold transition-colors translate-y-[2px]">
+                            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="https://blog.naver.com/onthecorner_vocal" target="_blank" rel="noopener"
+                            aria-label="Naver Blog"
+                            class="text-gray-400 hover:text-gold transition-colors translate-y-[1px]">
+                            <svg class="w-7 h-7" viewBox="0 0 100 100" fill="currentColor">
+                                <path
+                                    d="M15,20 h70 a15,15 0 0,1 15,15 v35 a15,15 0 0,1 -15,15 h-25 l-10,15 l-10,-15 h-25 a15,15 0 0,1 -15,-15 v-35 a15,15 0 0,1 15,-15 z" />
+                                <text x="50" y="58" font-family="'Montserrat', sans-serif" font-weight="bold"
+                                    font-size="28" fill="#323232" text-anchor="middle">blog</text>
+                            </svg>
+                        </a>
+                        <a href="https://www.youtube.com/@official.onthecorner" target="_blank" rel="noopener"
+                            aria-label="YouTube"
+                            class="text-gray-400 hover:text-gold transition-colors translate-y-[2px]">
+                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M22.54 6.42a2.78 2.78 0 0 0-1.94-1.96C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 1.96C1 8.18 1 12 1 12s0 3.82.46 5.58a2.78 2.78 0 0 0 1.94 1.96c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-1.96c.46-1.76.46-5.58.46-5.58s0-3.82-.46-5.58zM9.54 15.56V8.44L15.82 12l-6.28 3.56z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-8 text-center">
+                <p class="text-xs text-gray-500">&copy; 2026 ON THE CORNER. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a id="float-btn"
+        href="https://m.booking.naver.com/booking/10/bizes/359692/items/5064504?theme=place&service-target=map-pc&lang=ko&area=pll"
+        target="_blank" rel="noopener"
+        class="fixed bottom-8 right-6 md:right-10 z-[100] bg-gold text-black font-bold text-sm px-6 py-4 rounded-full flex items-center gap-2 whitespace-nowrap">
+        <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <path
+                d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
+        </svg>
+        무료 체험 레슨 예약하기
+    </a>
+
+    <script>
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => { header.classList.toggle('scrolled', window.scrollY > 30); });
+
+        const hamBtn = document.getElementById('ham-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuClose = document.getElementById('menu-close');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav');
+
+        function openMenu() { mobileMenu.classList.add('open'); document.body.style.overflow = 'hidden'; }
+        function closeMenu() { mobileMenu.classList.remove('open'); document.body.style.overflow = ''; }
+
+        hamBtn.addEventListener('click', openMenu);
+        menuClose.addEventListener('click', closeMenu);
+        mobileNavLinks.forEach(l => l.addEventListener('click', closeMenu));
+
+        const imgA = document.getElementById('lesson-a');
+        const imgB = document.getElementById('lesson-b');
+        let showingA = true;
+        setInterval(() => {
+            if (showingA) { imgA.classList.add('hidden-img'); imgB.classList.remove('hidden-img'); }
+            else { imgB.classList.add('hidden-img'); imgA.classList.remove('hidden-img'); }
+            showingA = !showingA;
+        }, 3000);
+
+        const coachData = {
+            jinuniq: {
+                name: "박진유 코치",
+                quote: "\"당신만의 고유한 톤을 발견하는 정교한 가이드\"",
+                history: "<strong>[주요 이력]</strong><br><br>• ON THE CORNER 대표<br>• 서경대학교 실용음악과 졸업<br>• 한국 발성 교정 협회 발성 교정사 3급<br>• 극단 BARA 소속 뮤지컬 배우<br>• 디지털 싱글 '혹시나 역시나' 발매<br><br><strong>[강의 경력]</strong><br><br>• 삼성전자 화성 캠퍼스 DSR 보컬 트레이너<br>• 삼성전기 수원 사업소 보컬 트레이너<br>• 경기도 소재 다수 중·고등학교 출강<br>• 화성시 여성 가족 재단 교육문화프로그램 강사<br>• 청소년 진로 박람회 전문 직업인 [보컬 트레이너] 강연<br><br><strong>[활동 및 입시 경력]</strong><br><br>• 박명헌 - 다 기억해 보컬 디렉팅<br>• 박명헌 - 집으로 가는 길에 대하여 보컬 디렉팅<br>• 박명헌 - 봄보다 따뜻했던 우리의 겨울 보컬 디렉팅<br>• 김왕기 - 늦게 피는 꽃 보컬 디렉팅<br>• 일본 대지진 피해 추모 앨범 코러스<br>• 가수 '소리소' 데뷔 무대 코러스<br>• 백석예술대학교 실용음악과 싱어송라이터 합격생 배출"
+            },
+            moon: {
+                name: "최문창 코치",
+                quote: "\"탄탄한 기본기 위에 피어나는 드라마틱한 표현력\"",
+                // 바로 이 부분 끝에 따옴표와 쉼표를 추가했습니다!
+                history: "<strong>[주요 이력]</strong><br><br>• ON THE CORNER 대표<br>• 서경대학교 실용음악과 졸업<br>• 한국 발성 교정 협회 발성 교정사 3급<br>• 극단 BARA 소속 뮤지컬 배우<br>• 디지털 싱글 [너에게서] 발매<br><br><strong>[강의 및 활동 경력]</strong><br><br>• MCN 유니버스 소속 보컬 트레이너<br>• 버츄얼 스트리머(한세긴, 류소리, 키렌, 이귤락, 노아란, 조아라 등) 다수 레슨<br>• 김동률 [The Concert], 인순이 [Lucky Day] 코러스<br>• 일본 대지진 피해 추모 앨범 참여<br><br><strong>[입시 경력]</strong><br><br>• 호원대학교 실용음악과 2명 /K-POP과 1명 <br>• 서경대학교 실용음악과 1차 1명 / 예술 교육원 실용음악과 1명<br>• 동아방송예술대학교 1차 1명<br>• 여주대학교 실용음악과 1명<br>• 백석예술대학교 실용음악과 보컬 전공 1명 / 싱어송라이터 전공 1명<br>• 국제예술대학교 실용음악과 1명 / 1차 합격 1명<br>• 장안대학교 실용음악과 싱어송라이터 전공 1명<br>• 강동대학교 실용음악과 1명<br>• 국제대학교 K-POP과 1명<br>• 대경대학교 K-POP과 2명<br>• 정화예술대학교 실용음악과 보컬 전공 1명 / 싱어송라이터 전공 1명<br>• 부산예술대학교 실용음악과 2명"
+            },
+            daeun: {
+                name: "민다은 코치",
+                quote: "\"섬세한 감성 터치로 완성되는 나만의 보컬 컬러\"",
+                history: "• 싱어송라이터 및 방송 세션 보컬리스트<br>• R&B · Soul 장르 특화 보컬 코치"
+            },
+            seohyun: {
+                name: "이서현 코치",
+                quote: "\"정교한 피드백으로 완성하는 탄탄한 발성\"",
+                history: "• 실용음악과 보컬 전공<br>• 현) 온더코너 보컬 코치"
+            }
+        };
+
+        const coachModal = document.getElementById('coach-modal');
+        const coachModalContent = document.getElementById('modal-content');
+
+        function openCoachModal(id) {
+            const data = coachData[id];
+            document.getElementById('modal-name').innerHTML = data.name;
+            document.getElementById('modal-quote').innerHTML = data.quote;
+            document.getElementById('modal-history').innerHTML = data.history;
+
+            coachModal.classList.remove('hidden');
+            setTimeout(() => {
+                coachModalContent.classList.remove('scale-95', 'opacity-0');
+                coachModalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCoachModal() {
+            coachModalContent.classList.remove('scale-100', 'opacity-100');
+            coachModalContent.classList.add('scale-95', 'opacity-0');
+
+            setTimeout(() => {
+                coachModal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+    </script>
+</body>
+
+</html>
